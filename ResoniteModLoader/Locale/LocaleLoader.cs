@@ -1,5 +1,6 @@
 using FrooxEngine;
 using System.Globalization;
+using System.Text.Json;
 using LocaleResource = Elements.Assets.LocaleResource;
 using Stream = System.IO.Stream;
 
@@ -132,14 +133,32 @@ internal static class LocaleLoader {
 	}
 
 	/// <summary>
-	/// Tests if a mod contains any locale data by searching its manifest resources.
+	/// Determines if a mod contains any locale data by searching its manifest resources.
 	/// </summary>
-	/// <param name="mod">The mod to test.</param>
+	/// <param name="mod">The mod to check for locale data.</param>
+	/// <remarks>
+	/// A single locale with only a dummy entry or no entries is treated as not containing locale data.
+	/// Locales are expected to be embedded in the mod and named "{mod.Namespace}.Locale.{locale_identifier}.json"
+	/// </remarks>
+	/// <returns>True if the mod contains any locale data</returns>
 	internal static bool ContainsLocales(ResoniteModBase mod) {
 		var type = mod.GetType();
 		var prefix = $"{type.Namespace}.Locale.";
-		return type.Assembly.GetManifestResourceNames().Any(s =>
+		var resources = type.Assembly.GetManifestResourceNames().Where(s =>
 			s.StartsWith(prefix, StringComparison.Ordinal)
-			&& s.EndsWith(".json", StringComparison.Ordinal));
+			&& s.EndsWith(".json", StringComparison.Ordinal)).ToArray();
+
+		// return false when there is none
+		// return true when more than one, safe assumption that the mod is localized
+		if (resources.Length != 1) {
+			return resources.Length > 1;
+		}
+		// Continues when there is exactly one locale, which may be the dummy example locale
+		using var res = type.Assembly.GetManifestResourceStream(resources[0]);
+		using var doc = JsonDocument.Parse(res!);
+		var content = doc.RootElement.GetProperty("messages");
+		var entries = content.EnumerateObject();
+		// return false when empty OR only one entry with the name "Dummy", true otherwise
+		return entries.Any() && (entries.Count() != 1 || entries.First().Name != "Dummy");
 	}
 }
