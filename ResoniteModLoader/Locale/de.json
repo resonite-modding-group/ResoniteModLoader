@@ -10,8 +10,6 @@
 		"Settings.ModLoaderSettings.HideVisuals": "Visuelle Elemente verstecken",
 		"Settings.ModLoaderSettings.HideVisuals.Description": "Versteckt die Fortschrittsanzeige des Modloaders während des Startvorgangs.",
 		"Settings.ModLoaderSettings.LoadedMods": "Geladene Mods",
-		"Settings.ModLoaderSettings.ModLoaderVersion": "Version",
-		"Settings.ModLoaderSettings.ProjectLink": "GitHub Repo",
 
 		"Settings.ModLoaderDebugSettings": "Debug-Einstellungen",
 		"Settings.ModLoaderDebugSettings.RefreshLocale": "Lokalisierung neu laden",

@@ -2,7 +2,6 @@
 	"localeCode": "ko",
 	"authors": ["Sinduy"],
 	"messages": {
-		"Settings.Category.ResoniteModLoader": "ResoniteModLoader",
 		"Settings.ModLoaderSettings": "ResoniteModLoader 설정",
 
 		"Settings.ModLoaderSettings.DebugMode": "디버그 활성화",

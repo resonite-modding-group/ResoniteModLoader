@@ -2,7 +2,6 @@
 	"localeCode": "ja",
 	"authors": ["kazu"],
 	"messages": {
-		"Settings.Category.ResoniteModLoader": "ResoniteModLoader",
 		"Settings.ModLoaderSettings": "ResoniteModLoader 設定",
 
 		"Settings.ModLoaderSettings.DebugMode": "デバッグログを有効化",

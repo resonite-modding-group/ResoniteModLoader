@@ -2,7 +2,6 @@
 	"localeCode": "eo",
 	"authors": ["Delta"],
 	"messages": {
-		"Settings.Category.ResoniteModLoader": "ResoniteModLoader",
 		"Settings.ModLoaderSettings": "Agordoj de ResoniteModLoader",
 
 		"Settings.ModLoaderSettings.DebugMode": "Ebligi Sencimigon",
