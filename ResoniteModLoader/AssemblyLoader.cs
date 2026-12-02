@@ -48,7 +48,7 @@ internal static class AssemblyLoader {
 	}
 
 	internal static AssemblyFile[] LoadAssembliesFromDir(string dirName) {
-		List<AssemblyFile> assemblyFiles = new();
+		List<AssemblyFile> assemblyFiles = [];
 		if (GetAssemblyPathsFromDir(dirName) is string[] assemblyPaths) {
 			foreach (string assemblyFilepath in assemblyPaths) {
 				try {
@@ -60,7 +60,7 @@ internal static class AssemblyLoader {
 				}
 			}
 		}
-		return assemblyFiles.ToArray();
+		return [.. assemblyFiles];
 	}
 
 	private static bool _resolveHookRegistered;
@@ -75,7 +75,7 @@ internal static class AssemblyLoader {
 
 	private static Assembly? RMLResolveEventHandler(object? sender, ResolveEventArgs args) {
 		try {
-			AssemblyName target = new AssemblyName(args.Name);
+			AssemblyName target = new(args.Name);
 			if (target is { Name: "ResoniteModLoader", Version.Major: > 2023 }) {
 				Logger.DebugInternal($"Resolving assembly reference for {args.RequestingAssembly?.FullName}");
 				return RMLAssembly;
