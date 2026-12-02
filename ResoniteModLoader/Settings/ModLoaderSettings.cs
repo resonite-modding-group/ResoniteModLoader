@@ -50,7 +50,7 @@ public sealed class ModLoaderSettings : SettingComponent<ModLoaderSettings> {
 	public void OpenGithubRepo() {
 		Userspace.UserspaceWorld.RunSynchronously(delegate {
 			Slot slot = Userspace.UserspaceWorld.AddSlot("Hyperlink", false);
-			slot.PositionInFrontOfUser(new float3?(float3.Backward));
+			slot.PositionInFrontOfUser(float3.Backward);
 			slot.AttachComponent<HyperlinkOpenDialog>().Setup(new(ProjectLink.Value), "");
 		});
 	}
