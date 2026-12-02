@@ -2,7 +2,6 @@
 	"localeCode": "de",
 	"authors": ["Banane9"],
 	"messages": {
-		"Settings.Category.ResoniteModLoader": "ResoniteModLoader",
 		"Settings.ModLoaderSettings": "ResoniteModLoader-Einstellungen",
 
 		"Settings.ModLoaderSettings.DebugMode": "Debugmodus",
