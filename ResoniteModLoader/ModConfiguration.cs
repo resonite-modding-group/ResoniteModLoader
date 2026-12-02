@@ -383,19 +383,19 @@ public class ModConfiguration : IModConfigurationDefinition {
 			if (versionString == null) {
 				throw new ModConfigurationException($"Missing version in config for {mod.Name}");
 			}
-			Version version = new(versionString);
-			if (!AreVersionsCompatible(version, definition.Version)) {
-				var handlingMode = mod.HandleIncompatibleConfigurationVersions(definition.Version, version);
+			Version configVersion = new(versionString);
+			if (!AreVersionsCompatible(configVersion, definition.Version)) {
+				var handlingMode = mod.HandleIncompatibleConfigurationVersions(configVersion, definition.Version);
 				switch (handlingMode) {
 					case IncompatibleConfigurationHandlingOption.CLOBBER:
-						Logger.WarnInternal($"{mod.Name} saved config version is {version} which is incompatible with mod's definition version {definition.Version}. Clobbering old config and starting fresh.");
+						Logger.WarnInternal($"{mod.Name} saved config version is {configVersion} which is incompatible with mod's definition version {definition.Version}. Clobbering old config and starting fresh.");
 						return new ModConfiguration(definition);
 					case IncompatibleConfigurationHandlingOption.FORCELOAD:
 						break;
 					case IncompatibleConfigurationHandlingOption.ERROR: // fall through to default
 					default:
 						mod.AllowSavingConfiguration = false;
-						throw new ModConfigurationException($"{mod.Name} saved config version is {version} which is incompatible with mod's definition version {definition.Version}");
+						throw new ModConfigurationException($"{mod.Name} saved config version is {configVersion} which is incompatible with mod's definition version {definition.Version}");
 				}
 			}
 			foreach (ModConfigurationKey key in definition.ConfigurationItemDefinitions) {
