@@ -45,7 +45,7 @@ public sealed class ModLoaderSettings : SettingComponent<ModLoaderSettings> {
 	/// Since the Project Link indicator is not clickable,
 	/// this button provides this functionality instead.
 	/// </summary>
-	[SettingProperty("Open Github Repo", "")]
+	[SettingProperty]
 	[SyncMethod(typeof(Action), [])]
 	public void OpenGithubRepo() {
 		Userspace.UserspaceWorld.RunSynchronously(delegate {
