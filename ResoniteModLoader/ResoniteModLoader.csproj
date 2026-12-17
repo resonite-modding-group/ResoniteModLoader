@@ -10,7 +10,7 @@
 		<AssemblyTitle>ResoniteModLoader</AssemblyTitle>
 		<AssemblyProduct>$(AssemblyTitle)</AssemblyProduct>
 		<PackageId>$(AssemblyTitle)</PackageId>
-		<Version>5.0.5</Version>
+		<Version>5.0.6</Version>
 		<FileVersion>$(Version)</FileVersion>
 		<AssemblyVersion>$(Version)</AssemblyVersion>
 		<Authors>resonite-modding-group, DeltaWolf</Authors>
@@ -46,7 +46,7 @@ public sealed partial class ModLoader {
 	</ItemDefinitionGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.9" />
+		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" />
 		<Reference Include="FrooxEngine" HintPath="$(ResonitePath)FrooxEngine.dll" />
 		<Reference Include="Elements.Assets" HintPath="$(ResonitePath)Elements.Assets.dll" />
 		<Reference Include="Elements.Core" HintPath="$(ResonitePath)Elements.Core.dll" />
