@@ -8,7 +8,7 @@ namespace ResoniteModLoader;
 /// Settings UI for the mod loader itself.
 /// </summary>
 [AutoRegisterSetting]
-[SettingCategory("ResoniteModLoader")]
+[SettingCategory("ResoniteModLoader", -1)]
 public sealed class ModLoaderSettings : SettingComponent<ModLoaderSettings> {
 	/// <inheritdoc/>
 	public override bool UserspaceOnly => true;
@@ -73,7 +73,6 @@ public sealed class ModLoaderSettings : SettingComponent<ModLoaderSettings> {
 	/// <inheritdoc/>
 	protected override void OnStart() {
 		base.OnStart();
-		this.Slot.OrderOffset = -1; // Should be at the top in this category
 		ModLoaderVersion.Value = ModLoader.VERSION;
 		LoadedMods.Value = ModLoader.Mods().Count().ToString(CultureInfo.InvariantCulture);
 		DebugMode.Value = ModLoaderConfiguration.Get().Debug;
