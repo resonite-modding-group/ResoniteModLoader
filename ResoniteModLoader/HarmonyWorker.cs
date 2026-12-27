@@ -7,6 +7,5 @@ internal sealed class HarmonyWorker {
 	internal static void Init() {
 		Harmony harmony = new("com.resonitemodloader.ResoniteModLoader");
 		ModLoader.LoadMods();
-		ModConfiguration.RegisterShutdownHook(harmony);
 	}
 }

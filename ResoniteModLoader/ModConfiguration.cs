@@ -1,5 +1,4 @@
 using FrooxEngine;
-using HarmonyLib;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using ResoniteModLoader.JsonConverters;
@@ -534,41 +533,27 @@ public class ModConfiguration : IModConfigurationDefinition {
 		}
 	}
 
-	internal static void RegisterShutdownHook(Harmony harmony) {
-		try {
-			MethodInfo shutdown = AccessTools.DeclaredMethod(typeof(Engine), nameof(Engine.RequestShutdown));
-			if (shutdown == null) {
-				Logger.ErrorInternal("Could not find method Engine.RequestShutdown(). Will not be able to autosave configs on close!");
-				return;
-			}
-			MethodInfo patch = AccessTools.DeclaredMethod(typeof(ModConfiguration), nameof(ShutdownHook));
-			if (patch == null) {
-				Logger.ErrorInternal("Could not find method ModConfiguration.ShutdownHook(). Will not be able to autosave configs on close!");
-				return;
-			}
-			harmony.Patch(shutdown, prefix: new HarmonyMethod(patch));
-		} catch (Exception e) {
-			Logger.ErrorInternal($"Unexpected exception applying shutdown hook!\n{e}");
-		}
+	internal static void RegisterShutdownHook() {
+		Engine.Current.OnShutdown += ShutdownHook;
 	}
 
 	internal static void ShutdownHook() {
 		int count = 0;
 		Stopwatch stopwatch = Stopwatch.StartNew();
-		ModLoader.Mods()
+		var toSave = ModLoader.Mods()
 			.Select(mod => mod.GetConfiguration())
 			.Where(config => config != null)
 			.Where(config => config!.AutoSave)
-			.Where(config => config!.AnyValuesSet())
-			.Do(config => {
-				try {
-					// synchronously save the config
-					config!.SaveInternal();
-				} catch (Exception e) {
-					Logger.ErrorInternal($"Error saving configuration for {config!.Owner.Name}:\n{e}");
-				}
-				count += 1;
-			});
+			.Where(config => config!.AnyValuesSet());
+		foreach (var config in toSave) {
+			try {
+				// synchronously save the config
+				config!.SaveInternal();
+			} catch (Exception e) {
+				Logger.ErrorInternal($"Error saving configuration for {config!.Owner.Name}:\n{e}");
+			}
+			count += 1;
+		}
 		stopwatch.Stop();
 		Logger.MsgInternal($"Configs saved for {count} mods in {stopwatch.ElapsedMilliseconds}ms.");
 	}

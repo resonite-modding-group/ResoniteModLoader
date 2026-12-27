@@ -23,6 +23,7 @@ internal static class ModLoaderInit {
 			DebugInfo.Log();
 			LocaleLoader.InitLocales();
 			HarmonyWorker.Init();
+			ModConfiguration.RegisterShutdownHook();
 			LoadProgressIndicator.SetSubphase("Loaded");
 		} catch (Exception e) {
 			// it's important that this doesn't send exceptions back to Resonite
